@@ -226,6 +226,54 @@ void main() {
       expect(store.userName, 'Mira');
     });
 
+    testWidgets('swipe screen: shortlist, reject, then open and hire',
+        (tester) async {
+      await openHome(tester);
+      await tester.tap(find.byKey(const Key('applications_banner')));
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+      await tester.pump(const Duration(seconds: 1));
+      await tester.tap(find.byKey(const Key('shortlist')));
+      await tester.pump(const Duration(seconds: 1));
+      expect(store.statusOf(hanna), CandidateStatus.shortlisted);
+      await tester.tap(find.byKey(const Key('reject')));
+      await tester.pump(const Duration(seconds: 1));
+      expect(store.statusOf(lina), CandidateStatus.rejected);
+      await tester.tap(find.byKey(const Key('open_profile')));
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+      await tester.pump(const Duration(seconds: 1));
+      expect(find.byKey(const Key('profile_header')), findsOneWidget);
+      await tester.tap(find.byKey(const Key('hire_button')));
+      await tester.pump();
+      expect(store.statusOf(sampleCandidates[2]), CandidateStatus.hired);
+      expect(find.text('Hired'), findsOneWidget);
+    });
+
+    testWidgets('interviews: schedule one with the pickers and delete it',
+        (tester) async {
+      await openHome(tester);
+      await openTab(tester, Icons.calendar_today);
+      await tester.tap(find.byKey(const Key('schedule_interview')));
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+      await tester.tap(find.byKey(Key('pick_${hanna.id}')));
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+      await tester.tap(find.text('OK'));
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+      await tester.tap(find.text('OK'));
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+      expect(store.interviews.length, 1);
+      expect(store.interviews.single.candidateId, hanna.id);
+      expect(find.textContaining('No interviews scheduled'), findsNothing);
+      await tester.tap(find.byIcon(Icons.delete_outline));
+      await tester.pump();
+      expect(store.interviews, isEmpty);
+    });
+
     testWidgets('interviews tab starts empty', (tester) async {
       await openHome(tester);
       await openTab(tester, Icons.calendar_today);

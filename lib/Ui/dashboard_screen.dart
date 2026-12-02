@@ -16,10 +16,6 @@ class DashBoardScreen extends StatefulWidget {
 }
 
 class _DashBoardScreenState extends State<DashBoardScreen> {
-  final bool _pinned = true;
-  final bool _snap = false;
-  final bool _floating = false;
-
   bool get hired =>
       AppStore.instance.statusOf(widget.candidate) == CandidateStatus.hired;
 
@@ -32,74 +28,79 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
             physics: BouncingScrollPhysics(),
             scrollDirection: Axis.vertical,
             slivers: [
-              SliverAppBar(
-                shape: RoundedRectangleBorder(
+              SliverToBoxAdapter(
+                child: Container(
+                  key: const Key('profile_header'),
+                  height: 240.h,
+                  decoration: BoxDecoration(
+                    color: Colors.black,
                     borderRadius:
-                        BorderRadius.vertical(bottom: Radius.circular(25.r))),
-                iconTheme: const IconThemeData(color: Colors.white),
-                backgroundColor: Colors.black,
-                leading: IconButton(
-                  onPressed: () {
-                    Navigator.pop(context);
-                  },
-                  icon: Icon(Icons.arrow_back),
-                ),
-                actions: [
-                  IconButton(
-                    onPressed: () {},
-                    icon: const Icon(Icons.more_horiz),
+                        BorderRadius.vertical(bottom: Radius.circular(25.r)),
                   ),
-                ],
-                expandedHeight: 240.h,
-                pinned: _pinned,
-                snap: _snap,
-                floating: _floating,
-                flexibleSpace: FlexibleSpaceBar(
-                  centerTitle: true,
-                  title: Text(
-                    widget.candidate.name,
-                    style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 22.sp,
-                        fontWeight: FontWeight.bold),
-                  ),
-                  background: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: <Widget>[
-                      Container(
-                        height: 95.h,
-                        width: 100.w,
-                        decoration: BoxDecoration(
-                            // color: Colors.yellow,
-                            borderRadius: BorderRadius.circular(25.r),
-                            border: Border.all(color: Colors.white70),
-                            image: DecorationImage(
-                                image: AssetImage(widget.candidate.photo),
-                                fit: BoxFit.cover)),
-                      ),
-                      SizedBox(height: 10.h),
-                      Text(
-                        widget.candidate.role,
-                        style: TextStyle(
-                            color: Colors.grey,
-                            fontSize: 18.sp,
-                            fontWeight: FontWeight.w500),
-                      ),
-                      SizedBox(height: 5.h),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          const Icon(Icons.location_on_outlined,
-                              color: Colors.grey),
-                          SizedBox(width: 5.w),
-                          Text(
-                            location,
-                            style: TextStyle(
-                                color: Colors.grey,
-                                fontSize: 18.sp,
-                                fontWeight: FontWeight.w500),
+                  child: Stack(
+                    children: [
+                      Positioned.fill(
+                        child: SafeArea(
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Container(
+                                height: 95.h,
+                                width: 100.w,
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(25.r),
+                                  border: Border.all(color: Colors.white70),
+                                  image: DecorationImage(
+                                    image: AssetImage(widget.candidate.photo),
+                                    fit: BoxFit.cover,
+                                  ),
+                                ),
+                              ),
+                              SizedBox(height: 8.h),
+                              Text(widget.candidate.name,
+                                  style: TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 22.sp,
+                                      fontWeight: FontWeight.bold)),
+                              SizedBox(height: 4.h),
+                              Text(widget.candidate.role,
+                                  style: TextStyle(
+                                      color: Colors.grey,
+                                      fontSize: 16.sp,
+                                      fontWeight: FontWeight.w500)),
+                              SizedBox(height: 4.h),
+                              Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  const Icon(Icons.location_on_outlined,
+                                      color: Colors.grey),
+                                  SizedBox(width: 5.w),
+                                  Text(widget.candidate.location,
+                                      style: TextStyle(
+                                          color: Colors.grey, fontSize: 16.sp)),
+                                ],
+                              ),
+                            ],
                           ),
-                        ],
+                        ),
+                      ),
+                      SafeArea(
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            IconButton(
+                              key: const Key('profile_back'),
+                              color: Colors.white,
+                              onPressed: () => Navigator.pop(context),
+                              icon: const Icon(Icons.arrow_back),
+                            ),
+                            IconButton(
+                              color: Colors.white,
+                              onPressed: () {},
+                              icon: const Icon(Icons.more_horiz),
+                            ),
+                          ],
+                        ),
                       ),
                     ],
                   ),

@@ -1,62 +1,26 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:job_ui_app/String%20Constant%20File/image_string_file.dart';
-import 'package:job_ui_app/String%20Constant%20File/text_string_file.dart';
-
+import 'package:job_ui_app/data/app_store.dart';
 
 class ExperienceContainer extends StatelessWidget {
-  const ExperienceContainer({super.key});
+  const ExperienceContainer({required this.jobs, super.key});
+  final List<Job> jobs;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      height: 720.h,
-      // color: Colors.yellow.shade100,
-      child: ListView(
-        physics: NeverScrollableScrollPhysics(),
-        scrollDirection: Axis.vertical,
-        children: [
+    return Column(
+      children: [
+        for (final job in jobs) ...[
           Category(
-              location_image: google_1,
-              text: ux_ui,
-              sub_text: google_inc,
-              date: date1),
-          SizedBox(height: 10.h),
-          Category(
-            location_image: snap_1,
-            text: seniorUx_Ui,
-            sub_text: snap_inc,
-            date: date2,
+            location_image: job.asset,
+            text: job.role,
+            sub_text: job.company,
+            date: job.dates,
           ),
           SizedBox(height: 10.h),
-          Category(
-            location_image: mete_1,
-            text: simonprofile,
-            sub_text: meta,
-            date: date3,
-          ),
-          SizedBox(height: 10.h),
-          Category(
-              location_image: pocket,
-              text: junior_ux_ui,
-              sub_text: pocket_lnc,
-              date: date4),
-          SizedBox(height: 10.h),
-          Category(
-              location_image: google_1,
-              text: ux_ui,
-              sub_text: google_inc,
-              date: date1),
-          SizedBox(height: 10.h),
-          Category(
-            location_image: snap_1,
-            text: seniorUx_Ui,
-            sub_text: snap_inc,
-            date: date2,
-          ),
-          SizedBox(height: 80.h),
         ],
-      ),
+        SizedBox(height: 80.h),
+      ],
     );
   }
 }
@@ -67,7 +31,8 @@ class Category extends StatelessWidget {
   final String? sub_text;
   final String? date;
 
-  Category({
+  const Category({
+    super.key,
     this.text,
     this.location_image,
     this.sub_text,
@@ -101,13 +66,16 @@ class Category extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: Colors.blue.shade200,
                   borderRadius: BorderRadius.circular(12.r),
-                  image: DecorationImage(
-                    image: AssetImage(
-                      location_image!,
-                    ),
-                    fit: BoxFit.cover,
-                  ),
+                  image: location_image == null
+                      ? null
+                      : DecorationImage(
+                          image: AssetImage(location_image!),
+                          fit: BoxFit.cover,
+                        ),
                 ),
+                child: location_image == null
+                    ? const Icon(Icons.business, color: Colors.white)
+                    : null,
               ),
             ),
             Padding(

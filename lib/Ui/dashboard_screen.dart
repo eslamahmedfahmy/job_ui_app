@@ -1,22 +1,23 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:job_ui_app/Constant%20File/experience_container_constant.dart';
 import 'package:job_ui_app/Constant%20File/skills_container_constant.dart';
-import 'package:job_ui_app/String%20Constant%20File/image_string_file.dart';
 import 'package:job_ui_app/String%20Constant%20File/text_string_file.dart';
-
+import 'package:job_ui_app/Ui/tab_pages.dart';
+import 'package:job_ui_app/data/app_store.dart';
 
 class DashBoardScreen extends StatefulWidget {
-  const DashBoardScreen({Key? key}) : super(key: key);
+  const DashBoardScreen({required this.candidate, super.key});
+
+  final Candidate candidate;
 
   @override
   State<DashBoardScreen> createState() => _DashBoardScreenState();
 }
 
 class _DashBoardScreenState extends State<DashBoardScreen> {
-  bool _pinned = true;
-  bool _snap = false;
-  bool _floating = false;
+  bool get hired =>
+      AppStore.instance.statusOf(widget.candidate) == CandidateStatus.hired;
 
   @override
   Widget build(BuildContext context) {
@@ -27,74 +28,79 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
             physics: BouncingScrollPhysics(),
             scrollDirection: Axis.vertical,
             slivers: [
-              SliverAppBar(
-                shape: RoundedRectangleBorder(
+              SliverToBoxAdapter(
+                child: Container(
+                  key: const Key('profile_header'),
+                  height: 240.h,
+                  decoration: BoxDecoration(
+                    color: Colors.black,
                     borderRadius:
-                        BorderRadius.vertical(bottom: Radius.circular(25.r))),
-                iconTheme: const IconThemeData(color: Colors.white),
-                backgroundColor: Colors.black,
-                leading: IconButton(
-                  onPressed: () {
-                    Navigator.pop(context);
-                  },
-                  icon: Icon(Icons.arrow_back),
-                ),
-                actions: [
-                  IconButton(
-                    onPressed: () {},
-                    icon: const Icon(Icons.more_horiz),
+                        BorderRadius.vertical(bottom: Radius.circular(25.r)),
                   ),
-                ],
-                expandedHeight: 240.h,
-                pinned: _pinned,
-                snap: _snap,
-                floating: _floating,
-                flexibleSpace: FlexibleSpaceBar(
-                  centerTitle: true,
-                  title: Text(
-                    Hanna_Dias,
-                    style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 22.sp,
-                        fontWeight: FontWeight.bold),
-                  ),
-                  background: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: <Widget>[
-                      Container(
-                        height: 95.h,
-                        width: 100.w,
-                        decoration: BoxDecoration(
-                            // color: Colors.yellow,
-                            borderRadius: BorderRadius.circular(25.r),
-                            border: Border.all(color: Colors.white70),
-                            image: const DecorationImage(
-                                image: AssetImage(home_Profile_img_5),
-                                fit: BoxFit.cover)),
-                      ),
-                      SizedBox(height: 10.h),
-                      Text(
-                        designer,
-                        style: TextStyle(
-                            color: Colors.grey,
-                            fontSize: 18.sp,
-                            fontWeight: FontWeight.w500),
-                      ),
-                      SizedBox(height: 5.h),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          const Icon(Icons.location_on_outlined,
-                              color: Colors.grey),
-                          SizedBox(width: 5.w),
-                          Text(
-                            location,
-                            style: TextStyle(
-                                color: Colors.grey,
-                                fontSize: 18.sp,
-                                fontWeight: FontWeight.w500),
+                  child: Stack(
+                    children: [
+                      Positioned.fill(
+                        child: SafeArea(
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Container(
+                                height: 95.h,
+                                width: 100.w,
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(25.r),
+                                  border: Border.all(color: Colors.white70),
+                                  image: DecorationImage(
+                                    image: AssetImage(widget.candidate.photo),
+                                    fit: BoxFit.cover,
+                                  ),
+                                ),
+                              ),
+                              SizedBox(height: 8.h),
+                              Text(widget.candidate.name,
+                                  style: TextStyle(
+                                      color: Colors.white,
+                                      fontSize: 22.sp,
+                                      fontWeight: FontWeight.bold)),
+                              SizedBox(height: 4.h),
+                              Text(widget.candidate.role,
+                                  style: TextStyle(
+                                      color: Colors.grey,
+                                      fontSize: 16.sp,
+                                      fontWeight: FontWeight.w500)),
+                              SizedBox(height: 4.h),
+                              Row(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  const Icon(Icons.location_on_outlined,
+                                      color: Colors.grey),
+                                  SizedBox(width: 5.w),
+                                  Text(widget.candidate.location,
+                                      style: TextStyle(
+                                          color: Colors.grey, fontSize: 16.sp)),
+                                ],
+                              ),
+                            ],
                           ),
-                        ],
+                        ),
+                      ),
+                      SafeArea(
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            IconButton(
+                              key: const Key('profile_back'),
+                              color: Colors.white,
+                              onPressed: () => Navigator.pop(context),
+                              icon: const Icon(Icons.arrow_back),
+                            ),
+                            IconButton(
+                              color: Colors.white,
+                              onPressed: () {},
+                              icon: const Icon(Icons.more_horiz),
+                            ),
+                          ],
+                        ),
                       ),
                     ],
                   ),
@@ -105,6 +111,7 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
               SliverList(
                 delegate: SliverChildListDelegate(
                   [
+                    // ignore: avoid_unnecessary_containers
                     Container(
                       // padding: EdgeInsets.all(20),
                       child: Column(
@@ -124,7 +131,7 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                           Padding(
                             padding: const EdgeInsets.symmetric(horizontal: 20),
                             child: Text(
-                              about_me_sub,
+                              widget.candidate.about,
                               style: TextStyle(
                                   color: Colors.grey,
                                   fontSize: 15.sp,
@@ -145,7 +152,7 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                           SizedBox(height: 20.h),
 
                           ///_____________ Skills container constant _________________
-                          SkillsContainer(),
+                          SkillsContainer(skills: widget.candidate.skills),
 
                           ///_________________experience___________
                           SizedBox(height: 25.h),
@@ -160,7 +167,7 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                             ),
                           ),
 
-                          ExperienceContainer(),
+                          ExperienceContainer(jobs: widget.candidate.jobs),
                           SizedBox(height: 20.h),
                         ],
                       ),
@@ -182,9 +189,14 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                     height: 65.h,
                     width: 170.w,
                     child: ElevatedButton(
-                      onPressed: () {},
+                      key: const Key('chat_button'),
+                      onPressed: () => Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                              builder: (_) => ChatThreadScreen(
+                                  candidate: widget.candidate))),
                       style: ElevatedButton.styleFrom(
-                        primary: const Color(0XFF01469D),
+                        backgroundColor: const Color(0XFF01469D),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(50),
                         ),
@@ -203,15 +215,28 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                     height: 65.h,
                     width: 170.w,
                     child: ElevatedButton(
-                      onPressed: () {},
+                      key: const Key('hire_button'),
+                      onPressed: hired
+                          ? null
+                          : () {
+                              AppStore.instance.setStatus(
+                                  widget.candidate, CandidateStatus.hired);
+                              setState(() {});
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(
+                                      content: Text(
+                                          '${widget.candidate.name} hired')));
+                            },
                       style: ElevatedButton.styleFrom(
-                        primary: Colors.black,
+                        backgroundColor: Colors.black,
+                        disabledBackgroundColor: Colors.green.shade700,
+                        disabledForegroundColor: Colors.white,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(50),
                         ),
                       ),
                       child: Text(
-                        hire,
+                        hired ? 'Hired' : hire,
                         style: TextStyle(
                             color: Colors.white,
                             fontSize: 20.sp,

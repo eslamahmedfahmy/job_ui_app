@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:job_ui_app/String%20Constant%20File/image_string_file.dart';
 import 'package:job_ui_app/String%20Constant%20File/text_string_file.dart';
@@ -6,9 +6,8 @@ import 'package:job_ui_app/Ui/select_job_type.dart';
 import 'package:page_transition/page_transition.dart';
 import 'package:phlox_animations/phlox_animations.dart';
 
-
 class SplashScreen extends StatefulWidget {
-  const SplashScreen({Key? key}) : super(key: key);
+  const SplashScreen({super.key});
 
   @override
   State<SplashScreen> createState() => _SplashScreenState();
@@ -25,7 +24,7 @@ class _SplashScreenState extends State<SplashScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                Container(
+                SizedBox(
                   height: 555,
                   // color: Colors.yellow,
                   child: Stack(
@@ -134,7 +133,7 @@ class _SplashScreenState extends State<SplashScreen> {
                             child: SelectJobType()));
                   },
                   style: ElevatedButton.styleFrom(
-                    primary: const Color(0XFFFFFFFF),
+                    backgroundColor: const Color(0XFFFFFFFF),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(50.r),
                     ),

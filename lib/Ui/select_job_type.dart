@@ -169,7 +169,7 @@ class _SelectJobTypeState extends State<SelectJobType> {
                             child: BottomNavigationScreen()));
                   },
                   style: ElevatedButton.styleFrom(
-                    primary: const Color(0XFFFFFFFF),
+                    backgroundColor: const Color(0XFFFFFFFF),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(50.r),
                     ),

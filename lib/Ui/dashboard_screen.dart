@@ -184,7 +184,7 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                     child: ElevatedButton(
                       onPressed: () {},
                       style: ElevatedButton.styleFrom(
-                        primary: const Color(0XFF01469D),
+                        backgroundColor: const Color(0XFF01469D),
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(50),
                         ),
@@ -205,7 +205,7 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                     child: ElevatedButton(
                       onPressed: () {},
                       style: ElevatedButton.styleFrom(
-                        primary: Colors.black,
+                        backgroundColor: Colors.black,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(50),
                         ),

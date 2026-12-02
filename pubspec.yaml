@@ -31,9 +31,9 @@ dependencies:
   flutter:
     sdk: flutter
   get: ^4.6.5
-  flutter_screenutil: ^5.6.1
+  flutter_screenutil: ^5.9.3
   phlox_animations: ^2.1.1
-  page_transition: ^2.0.9
+  page_transition: ^2.2.1
   #______________________________
   floating_bottom_navigation_bar: ^1.5.2
 
@@ -51,7 +51,7 @@ dev_dependencies:
   # activated in the `analysis_options.yaml` file located at the root of your
   # package. See that file for information about deactivating specific lint
   # rules and activating additional ones.
-  flutter_lints: ^2.0.0
+  flutter_lints: ^6.0.0
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec

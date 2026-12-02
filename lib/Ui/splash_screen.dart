@@ -134,7 +134,7 @@ class _SplashScreenState extends State<SplashScreen> {
                             child: SelectJobType()));
                   },
                   style: ElevatedButton.styleFrom(
-                    primary: const Color(0XFFFFFFFF),
+                    backgroundColor: const Color(0XFFFFFFFF),
                     shape: RoundedRectangleBorder(
                       borderRadius: BorderRadius.circular(50.r),
                     ),

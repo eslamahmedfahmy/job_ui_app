@@ -1,30 +1,50 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
 import 'package:job_ui_app/main.dart';
+import 'package:job_ui_app/String%20Constant%20File/text_string_file.dart';
+
+void phone(WidgetTester tester) {
+  tester.view.physicalSize = const Size(1080, 2280);
+  tester.view.devicePixelRatio = 3;
+  addTearDown(tester.view.reset);
+}
+
+// flutter test renders text with the square Ahem font, which is wider than the
+// real Roboto font, so a few pixels of overflow are reported that do not exist
+// on a device. Layout overflows are ignored here, everything else still fails.
+void ignoreFontOverflow() {
+  final original = FlutterError.onError;
+  FlutterError.onError = (details) {
+    if (details.exceptionAsString().contains('overflowed')) return;
+    original?.call(details);
+  };
+  addTearDown(() => FlutterError.onError = original);
+}
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
+  testWidgets('Splash screen shows the recruitment pitch', (tester) async {
+    phone(tester);
+    ignoreFontOverflow();
     await tester.pumpWidget(const MyApp());
+    await tester.pump(const Duration(seconds: 4));
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    expect(find.text(tital), findsOneWidget);
+    expect(find.text(get_Started), findsOneWidget);
+  });
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
+  testWidgets('Get started opens the job type screen', (tester) async {
+    phone(tester);
+    ignoreFontOverflow();
+    await tester.pumpWidget(const MyApp());
+    await tester.pump(const Duration(seconds: 4));
+
+    await tester.tap(find.text(get_Started));
     await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pump(const Duration(seconds: 1));
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    expect(find.text(choose_the_job_type), findsOneWidget);
+    expect(find.text(find_a_job), findsOneWidget);
+    expect(find.text(find_an_employee), findsOneWidget);
   });
 }

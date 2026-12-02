@@ -1,48 +1,24 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:job_ui_app/String%20Constant%20File/image_string_file.dart';
-import 'package:job_ui_app/String%20Constant%20File/text_string_file.dart';
-
+import 'package:job_ui_app/data/app_store.dart';
 
 class SkillsContainer extends StatelessWidget {
+  const SkillsContainer({required this.skills, super.key});
+  final List<Skill> skills;
+
   @override
   Widget build(BuildContext context) {
-    return Container(
+    return SizedBox(
       height: 110.h,
-      // color: Colors.red.shade100,
       child: ListView(
         scrollDirection: Axis.horizontal,
         children: [
-          Category(
-            location_image: skill_1,
-            text: Figma,
-            count: "10 / 10",
-          ),
-          Category(
-            location_image: skill_3,
-            text: after_effects,
-            count: "7 / 10",
-          ),
-          Category(
-            location_image: skill_2,
-            text: illustrator,
-            count: "7 / 10",
-          ),
-          Category(
-            location_image: skill_1,
-            text: Figma,
-            count: "10 / 10",
-          ),
-          Category(
-            location_image: skill_3,
-            text: after_effects,
-            count: "7 / 10",
-          ),
-          Category(
-            location_image: skill_2,
-            text: illustrator,
-            count: "7 / 10",
-          ),
+          for (final skill in skills)
+            Category(
+              location_image: skill.asset,
+              text: skill.name,
+              count: "${skill.level} / 10",
+            ),
         ],
       ),
     );
@@ -54,7 +30,8 @@ class Category extends StatelessWidget {
   final String? text;
   final String? count;
 
-  Category({
+  const Category({
+    super.key,
     this.text,
     this.location_image,
     this.count,
@@ -72,11 +49,14 @@ class Category extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Image.asset(
-              location_image!,
-              height: 35.h,
-              width: 40.h,
-            ),
+            if (location_image != null)
+              Image.asset(
+                location_image!,
+                height: 35.h,
+                width: 40.h,
+              )
+            else
+              Icon(Icons.bolt, size: 30.sp, color: const Color(0XFF01469D)),
             SizedBox(height: 10.h),
             Text(
               text!,

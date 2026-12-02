@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:job_ui_app/Constant%20File/slide_value_constant_file.dart';
+import 'package:job_ui_app/data/app_store.dart';
 import 'package:job_ui_app/String%20Constant%20File/image_string_file.dart';
 import 'package:job_ui_app/String%20Constant%20File/text_string_file.dart';
 import 'package:page_transition/page_transition.dart';
@@ -8,15 +8,65 @@ import 'Tab_screen/tab_select_screen.dart';
 import 'swipe_profile_screen.dart';
 
 class HomePage extends StatefulWidget {
-  const HomePage({Key? key}) : super(key: key);
+  const HomePage({super.key});
 
   @override
   State<HomePage> createState() => _HomePageState();
 }
 
 class _HomePageState extends State<HomePage> {
+  bool showDone = false;
+
+  Future<void> _addTask() async {
+    final title = TextEditingController();
+    final time = TextEditingController();
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('New task'),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            TextField(
+                key: const Key('task_title'),
+                controller: title,
+                decoration:
+                    const InputDecoration(labelText: 'What needs doing?')),
+            TextField(
+                key: const Key('task_time'),
+                controller: time,
+                decoration:
+                    const InputDecoration(labelText: 'When (optional)')),
+          ],
+        ),
+        actions: [
+          TextButton(
+              onPressed: () => Navigator.pop(ctx, false),
+              child: const Text('Cancel')),
+          TextButton(
+              key: const Key('task_save'),
+              onPressed: () => Navigator.pop(ctx, true),
+              child: const Text('Add')),
+        ],
+      ),
+    );
+    if (ok == true) {
+      AppStore.instance.addTask(title.text, time.text);
+      setState(() => showDone = false);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: AppStore.instance,
+      builder: (context, _) => _content(context),
+    );
+  }
+
+  Widget _content(BuildContext context) {
+    final store = AppStore.instance;
+    final tasks = store.tasksWhere(done: showDone);
     return Scaffold(
       body: SingleChildScrollView(
         child: Padding(
@@ -25,7 +75,7 @@ class _HomePageState extends State<HomePage> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               ///_________ app bar start ____________
-              Container(
+              SizedBox(
                 height: 60.h,
                 width: MediaQuery.of(context).size.width,
                 // color: Colors.white,
@@ -56,10 +106,12 @@ class _HomePageState extends State<HomePage> {
                           ),
                           Row(
                             children: [
-                              const Icon(Icons.arrow_forward, color: Colors.black),
+                              const Icon(Icons.arrow_forward,
+                                  color: Colors.black),
                               SizedBox(width: 5.w),
                               Text(
-                                Mira,
+                                store.userName,
+                                key: const Key('home_name'),
                                 style: TextStyle(
                                     color: Colors.black,
                                     fontSize: 20.sp,
@@ -70,10 +122,22 @@ class _HomePageState extends State<HomePage> {
                         ],
                       ),
                       const Spacer(),
-                      Icon(
-                        Icons.notification_add,
-                        color: Colors.black,
-                        size: 25.sp,
+                      InkWell(
+                        key: const Key('notifications'),
+                        onTap: () =>
+                            ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                                content: Text(!store.notifications
+                                    ? 'Notifications are off (Settings)'
+                                    : store.pendingCount == 0
+                                        ? 'No new applications'
+                                        : '${store.pendingCount} new applications to review'))),
+                        child: Icon(
+                          store.notifications
+                              ? Icons.notification_add
+                              : Icons.notifications_off_outlined,
+                          color: Colors.black,
+                          size: 25.sp,
+                        ),
                       ),
                     ],
                   ),
@@ -106,7 +170,10 @@ class _HomePageState extends State<HomePage> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            you_have_17_new_applications,
+                            store.pendingCount == 0
+                                ? 'no new applications'
+                                : 'you have ${store.pendingCount} new application${store.pendingCount == 1 ? '' : 's'}',
+                            key: const Key('applications_banner'),
                             style: TextStyle(
                                 color: Colors.white,
                                 fontSize: 18.sp,
@@ -146,94 +213,113 @@ class _HomePageState extends State<HomePage> {
                           fontWeight: FontWeight.w800),
                     ),
                     const Spacer(),
-                    Icon(Icons.add, color: Colors.black, size: 25.sp),
+                    InkWell(
+                        key: const Key('add_task'),
+                        onTap: _addTask,
+                        child:
+                            Icon(Icons.add, color: Colors.black, size: 25.sp)),
                   ],
                 ),
               ),
 
               ///_________________ select tab _____________________
-              const SelectTabPage(),
+              SelectTabPage(
+                  onChanged: (i) => setState(() => showDone = i == 1)),
 
               ///______________ slider list_________
               SizedBox(
                 height: 500,
-                child: ListView.builder(
-                  itemCount: myProducts.length,
-                  itemBuilder: (BuildContext ctx, index) {
-                    return Dismissible(
-                      key: UniqueKey(),
-                      onDismissed: (_) {
-                        setState(() {
-                          myProducts.removeAt(index);
-                        });
-                      },
-                      background: slideRightBackground(),
-                      secondaryBackground: slideLeftBackground(),
-                      child: Container(
-                        height: 100.h,
-                        width: MediaQuery.of(context).size.width,
-                        decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(25.r)),
-                        child: Card(
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(25.r),
-                          ),
-                          margin: const EdgeInsets.symmetric(
-                              horizontal: 15, vertical: 5),
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 20),
-                            child: Row(
-                              children: [
-                                Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    Container(
-                                      width: 145.w,
-                                      child: Row(
-                                        children: [
-                                          Icon(
-                                            Icons.schedule,
-                                            size: 18.sp,
-                                          ),
-                                          const Spacer(),
-                                          Text(
-                                            "today / 2pm - 4pm",
-                                            style: TextStyle(
-                                                color: Colors.grey.shade700),
-                                          ),
-                                        ],
+                child: tasks.isEmpty
+                    ? Center(
+                        child: Text(
+                            showDone
+                                ? 'Nothing completed yet'
+                                : 'All done, nothing to do',
+                            key: const Key('tasks_empty'),
+                            style:
+                                TextStyle(color: Colors.grey, fontSize: 16.sp)),
+                      )
+                    : ListView.builder(
+                        itemCount: tasks.length,
+                        itemBuilder: (BuildContext ctx, index) {
+                          final task = tasks[index];
+                          return Dismissible(
+                            key: ValueKey('task_${task.id}'),
+                            onDismissed: (direction) {
+                              if (direction == DismissDirection.startToEnd) {
+                                store.deleteTask(task.id);
+                              } else {
+                                store.setTaskDone(task.id, !task.done);
+                              }
+                            },
+                            background: slideRightBackground(),
+                            secondaryBackground: slideLeftBackground(),
+                            child: Container(
+                              height: 100.h,
+                              width: MediaQuery.of(context).size.width,
+                              decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(25.r)),
+                              child: Card(
+                                shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(25.r)),
+                                margin: const EdgeInsets.symmetric(
+                                    horizontal: 15, vertical: 5),
+                                child: Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                      horizontal: 20),
+                                  child: Row(
+                                    children: [
+                                      Expanded(
+                                        child: Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.center,
+                                          children: [
+                                            Row(
+                                              children: [
+                                                Icon(Icons.schedule,
+                                                    size: 18.sp),
+                                                const SizedBox(width: 8),
+                                                Text(task.time,
+                                                    style: TextStyle(
+                                                        color: Colors
+                                                            .grey.shade700)),
+                                              ],
+                                            ),
+                                            SizedBox(height: 10.h),
+                                            Text(
+                                              task.title,
+                                              maxLines: 2,
+                                              overflow: TextOverflow.ellipsis,
+                                              style: TextStyle(
+                                                  color: Colors.black,
+                                                  fontWeight: FontWeight.w500,
+                                                  fontSize: 17.sp,
+                                                  decoration: task.done
+                                                      ? TextDecoration
+                                                          .lineThrough
+                                                      : null),
+                                            ),
+                                          ],
+                                        ),
                                       ),
-                                    ),
-                                    SizedBox(height: 10.h),
-                                    Container(
-                                      width: 250.w,
-                                      child: Text(
-                                        "meeting new employees in the office",
-                                        style: TextStyle(
-                                            color: Colors.black,
-                                            fontWeight: FontWeight.w500,
-                                            fontSize: 17.sp),
+                                      InkWell(
+                                        key: Key('toggle_task_${task.id}'),
+                                        onTap: () => store.setTaskDone(
+                                            task.id, !task.done),
+                                        child: Icon(task.done
+                                            ? Icons.undo
+                                            : Icons.done),
                                       ),
-                                    ),
-                                  ],
+                                    ],
+                                  ),
                                 ),
-                                const Spacer(),
-                                InkWell(
-                                    onTapCancel: () {
-                                      setState(() {
-                                        myProducts.removeAt(index);
-                                      });
-                                    },
-                                    child: const Icon(Icons.done)),
-                              ],
+                              ),
                             ),
-                          ),
-                        ),
+                          );
+                        },
                       ),
-                    );
-                  },
-                ),
               )
             ],
           ),

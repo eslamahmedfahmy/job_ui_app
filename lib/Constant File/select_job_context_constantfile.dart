@@ -1,6 +1,5 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:job_ui_app/String%20Constant%20File/text_string_file.dart';
-
 
 class jobTypeModel {
   final IconData? icons;

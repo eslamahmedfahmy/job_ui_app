@@ -1,22 +1,27 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:job_ui_app/Constant%20File/experience_container_constant.dart';
 import 'package:job_ui_app/Constant%20File/skills_container_constant.dart';
-import 'package:job_ui_app/String%20Constant%20File/image_string_file.dart';
 import 'package:job_ui_app/String%20Constant%20File/text_string_file.dart';
-
+import 'package:job_ui_app/Ui/tab_pages.dart';
+import 'package:job_ui_app/data/app_store.dart';
 
 class DashBoardScreen extends StatefulWidget {
-  const DashBoardScreen({Key? key}) : super(key: key);
+  const DashBoardScreen({required this.candidate, super.key});
+
+  final Candidate candidate;
 
   @override
   State<DashBoardScreen> createState() => _DashBoardScreenState();
 }
 
 class _DashBoardScreenState extends State<DashBoardScreen> {
-  bool _pinned = true;
-  bool _snap = false;
-  bool _floating = false;
+  final bool _pinned = true;
+  final bool _snap = false;
+  final bool _floating = false;
+
+  bool get hired =>
+      AppStore.instance.statusOf(widget.candidate) == CandidateStatus.hired;
 
   @override
   Widget build(BuildContext context) {
@@ -52,7 +57,7 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                 flexibleSpace: FlexibleSpaceBar(
                   centerTitle: true,
                   title: Text(
-                    Hanna_Dias,
+                    widget.candidate.name,
                     style: TextStyle(
                         color: Colors.white,
                         fontSize: 22.sp,
@@ -68,13 +73,13 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                             // color: Colors.yellow,
                             borderRadius: BorderRadius.circular(25.r),
                             border: Border.all(color: Colors.white70),
-                            image: const DecorationImage(
-                                image: AssetImage(home_Profile_img_5),
+                            image: DecorationImage(
+                                image: AssetImage(widget.candidate.photo),
                                 fit: BoxFit.cover)),
                       ),
                       SizedBox(height: 10.h),
                       Text(
-                        designer,
+                        widget.candidate.role,
                         style: TextStyle(
                             color: Colors.grey,
                             fontSize: 18.sp,
@@ -105,6 +110,7 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
               SliverList(
                 delegate: SliverChildListDelegate(
                   [
+                    // ignore: avoid_unnecessary_containers
                     Container(
                       // padding: EdgeInsets.all(20),
                       child: Column(
@@ -124,7 +130,7 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                           Padding(
                             padding: const EdgeInsets.symmetric(horizontal: 20),
                             child: Text(
-                              about_me_sub,
+                              widget.candidate.about,
                               style: TextStyle(
                                   color: Colors.grey,
                                   fontSize: 15.sp,
@@ -145,7 +151,7 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                           SizedBox(height: 20.h),
 
                           ///_____________ Skills container constant _________________
-                          SkillsContainer(),
+                          SkillsContainer(skills: widget.candidate.skills),
 
                           ///_________________experience___________
                           SizedBox(height: 25.h),
@@ -160,7 +166,7 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                             ),
                           ),
 
-                          ExperienceContainer(),
+                          ExperienceContainer(jobs: widget.candidate.jobs),
                           SizedBox(height: 20.h),
                         ],
                       ),
@@ -182,7 +188,12 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                     height: 65.h,
                     width: 170.w,
                     child: ElevatedButton(
-                      onPressed: () {},
+                      key: const Key('chat_button'),
+                      onPressed: () => Navigator.push(
+                          context,
+                          MaterialPageRoute(
+                              builder: (_) => ChatThreadScreen(
+                                  candidate: widget.candidate))),
                       style: ElevatedButton.styleFrom(
                         backgroundColor: const Color(0XFF01469D),
                         shape: RoundedRectangleBorder(
@@ -203,15 +214,28 @@ class _DashBoardScreenState extends State<DashBoardScreen> {
                     height: 65.h,
                     width: 170.w,
                     child: ElevatedButton(
-                      onPressed: () {},
+                      key: const Key('hire_button'),
+                      onPressed: hired
+                          ? null
+                          : () {
+                              AppStore.instance.setStatus(
+                                  widget.candidate, CandidateStatus.hired);
+                              setState(() {});
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                  SnackBar(
+                                      content: Text(
+                                          '${widget.candidate.name} hired')));
+                            },
                       style: ElevatedButton.styleFrom(
                         backgroundColor: Colors.black,
+                        disabledBackgroundColor: Colors.green.shade700,
+                        disabledForegroundColor: Colors.white,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(50),
                         ),
                       ),
                       child: Text(
-                        hire,
+                        hired ? 'Hired' : hire,
                         style: TextStyle(
                             color: Colors.white,
                             fontSize: 20.sp,

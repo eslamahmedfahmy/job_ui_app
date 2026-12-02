@@ -1,14 +1,15 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get_rx/src/rx_types/rx_types.dart';
 import 'package:get/get_state_manager/src/rx_flutter/rx_obx_widget.dart';
 import 'package:job_ui_app/Constant%20File/select_job_context_constantfile.dart';
 import 'package:job_ui_app/String%20Constant%20File/text_string_file.dart';
+import 'package:job_ui_app/data/app_store.dart';
 import 'package:page_transition/page_transition.dart';
 import 'BottomNavigationBar/bottom_navigation_bar.dart';
 
 class SelectJobType extends StatefulWidget {
-  const SelectJobType({Key? key}) : super(key: key);
+  const SelectJobType({super.key});
 
   @override
   State<SelectJobType> createState() => _SelectJobTypeState();
@@ -17,7 +18,7 @@ class SelectJobType extends StatefulWidget {
 class _SelectJobTypeState extends State<SelectJobType> {
   ///================= container select========================
   RxString find_a_job = "find_a_job".obs;
-  RxInt _selectedIndex = 0.obs;
+  final RxInt _selectedIndex = AppStore.instance.jobType.obs;
 
   @override
   Widget build(BuildContext context) {
@@ -106,6 +107,7 @@ class _SelectJobTypeState extends State<SelectJobType> {
                                 child: InkWell(
                                   onTap: () {
                                     _selectedIndex.value = e.key;
+                                    AppStore.instance.setJobType(e.key);
                                   },
                                   child: Container(
                                     decoration: BoxDecoration(

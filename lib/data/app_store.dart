@@ -178,7 +178,8 @@ class AppStore extends ChangeNotifier {
   final Map<String, CandidateStatus> _status = {};
   final Map<String, List<ChatMessage>> chats = {};
   final List<Interview> interviews = [];
-  int _nextId = 1;
+  // Past the seeded task ids, so the first task a user adds cannot reuse one.
+  int _nextId = _defaultTasks().length + 1;
 
   static List<TaskItem> _defaultTasks() => [
         TaskItem(1, 'meeting new employees in the office', 'today / 2pm - 4pm'),
@@ -271,7 +272,7 @@ class AppStore extends ChangeNotifier {
     _status.clear();
     chats.clear();
     interviews.clear();
-    _nextId = 100;
+    _nextId = _defaultTasks().length + 1;
     _changed();
   }
 
@@ -316,7 +317,7 @@ class AppStore extends ChangeNotifier {
     _status.clear();
     chats.clear();
     interviews.clear();
-    _nextId = 100;
+    _nextId = _defaultTasks().length + 1;
     if (raw != null) {
       try {
         final j = jsonDecode(raw) as Map<String, dynamic>;
@@ -354,7 +355,7 @@ class AppStore extends ChangeNotifier {
         _status.clear();
         chats.clear();
         interviews.clear();
-        _nextId = 100;
+        _nextId = _defaultTasks().length + 1;
       }
     }
     notifyListeners();

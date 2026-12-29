@@ -1,6 +1,7 @@
 {
   "id": "daniel",
   "name": "Daniel Okafor",
+  "note": "Invented person for the example data. Not a real candidate.",
   "role": "backend developer",
   "location": "london, uk",
   "about": "backend engineer building reliable apis. comfortable with databases, queues and on-call.",

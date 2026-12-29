@@ -2,6 +2,8 @@
 
 A Flutter recruitment app. Everything runs on the device: there is no backend, no account and no network call. Data is saved locally with `shared_preferences`.
 
+**The part built for other people's agents is [`skill/`](skill/SKILL.md):** a self-contained, offline candidate-matching skill (Python 3, standard library only) that reads a folder of candidate files and a job description and prints a ranked match report with the reasons. The app below is the demo; the skill is the tool. See [The skill](#the-skill-skill).
+
 ## What works
 
 - **Splash and job type**: pick "find a job" or "find an employee". The choice is saved.

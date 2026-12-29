@@ -103,7 +103,9 @@ Filters on `match`:
 ## Candidate file format
 
 One candidate per `.json` file, in a folder. Any file name; the `id` inside is
-what other commands use. Example:
+what other commands use. Every person in `data/candidates/` is invented - the
+names, companies, dates and skills were written for the example and belong to
+nobody. Example:
 
 ```json
 {
@@ -297,6 +299,34 @@ Typical messages: a missing `id`, a date that is not `YYYY-MM`, a skill level
 outside 0-10, two files with the same id, an unknown job key, a candidate id that
 does not exist (the message lists the known ids).
 
+## Privacy and security
+
+What it reads: only the candidate folder and the job description file you pass
+on the command line. It does not look anywhere else on the machine.
+
+What it writes: the report to the screen, or to the file you name with `--out`,
+and the ledger to the file you name with `--ledger` (`jobmatch-ledger.json` in
+the current folder by default). The ledger is rewritten through a temporary file
+in the same folder and then renamed. Delete that file and everything the skill
+stored is gone.
+
+No network. The package imports only the Python standard library (`json`, `re`,
+`math`, `os`, `sys`, `argparse`, `pathlib`, `datetime`, `tempfile`). There is no
+HTTP client, no socket, no telemetry, no update check and no analytics. It makes
+no calls out and needs no account, key or login.
+
+It collects nothing and sends nothing anywhere. It also runs no shell commands
+and executes nothing from the files it reads: candidate and job files are parsed
+as data, never as code.
+
+The data stays where it is. Reading other people's candidate data is still a
+privacy duty on you: keep the folder and the ledger to yourself, and do not
+paste their contents into an online service unless you are allowed to.
+
+The example data in this package is invented (see `data/README.md`). There are
+no secrets, tokens or keys anywhere in the package, and a check in the
+repository fails the build if a secret-shaped string is ever committed to it.
+
 ## Limits
 
 - JSON candidate files only. No PDF, DOCX or LinkedIn import.
@@ -318,7 +348,8 @@ skill.py                     entry point: python3 skill.py <command>
 jobmatch/core.py             loading, parsing, scoring
 jobmatch/ledger.py           the applications and interviews file
 jobmatch/cli.py              the commands
-data/candidates/*.json       five example candidates
+data/README.md               says the example data is invented
+data/candidates/*.json       five example candidates (invented people)
 data/job-example.txt         example job description, on-site
 data/job-example-remote.txt  example job description, remote allowed
 tests/test_skill.py          38 tests, standard library unittest

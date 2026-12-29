@@ -1,6 +1,7 @@
 {
   "id": "marco",
   "name": "Marco Bianchi",
+  "note": "Invented person for the example data. Not a real candidate.",
   "role": "flutter developer",
   "location": "milan, italy",
   "about": "mobile developer shipping flutter apps for four years, with a bias for clean state management and tests.",

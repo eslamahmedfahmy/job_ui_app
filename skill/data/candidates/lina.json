@@ -1,6 +1,7 @@
 {
   "id": "lina",
   "name": "Lina Vogel",
+  "note": "Invented person for the example data. Not a real candidate.",
   "role": "product designer",
   "location": "munich, germany",
   "about": "product designer focused on onboarding flows and research. i like turning messy ideas into simple screens.",

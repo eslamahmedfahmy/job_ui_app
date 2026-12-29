@@ -6,3 +6,7 @@
 *.iml
 android/local.properties
 android/.gradle/
+
+# Python bytecode from the skill
+__pycache__/
+*.pyc

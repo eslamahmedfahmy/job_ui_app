@@ -1,6 +1,7 @@
 {
   "id": "jonas",
   "name": "Jonas Weber",
+  "note": "Invented person for the example data. Not a real candidate.",
   "role": "data analyst",
   "location": "vienna, austria",
   "about": "data analyst who likes dashboards that people actually open. sql first, python when needed.",

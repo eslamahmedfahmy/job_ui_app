@@ -5,4 +5,4 @@ nice_to_have: Kotlin, GraphQL
 min_years: 3
 location: Berlin, Germany
 remote: no
-notes: On-site product team, Android and iOS from one Flutter codebase.
+notes: On-site product team, Android and iOS from one Flutter codebase. Invented job and company for the example data; not a real employer.

@@ -1,0 +1,47 @@
+{
+  "id": "hanna",
+  "name": "Hanna Dias",
+  "role": "ux/ui designer",
+  "location": "berlin, germany",
+  "about": "i have been working as a ui/ux designer for more than 3 years. i am engaged in the design of mobile apps and design systems.",
+  "skills": [
+    {
+      "name": "Figma",
+      "level": 10
+    },
+    {
+      "name": "after effects",
+      "level": 7
+    },
+    {
+      "name": "illustrator",
+      "level": 7
+    }
+  ],
+  "experience": [
+    {
+      "role": "lead ux/ui",
+      "company": "google inc",
+      "start": "2021-02",
+      "end": null
+    },
+    {
+      "role": "senior ux/ui",
+      "company": "snap inc",
+      "start": "2020-07",
+      "end": "2021-01"
+    },
+    {
+      "role": "middle ux/ui",
+      "company": "meta",
+      "start": "2018-08",
+      "end": "2021-05"
+    },
+    {
+      "role": "junior ux/ui",
+      "company": "pocket lnc",
+      "start": "2017-03",
+      "end": "2018-07"
+    }
+  ]
+}

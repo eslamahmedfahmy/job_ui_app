@@ -1,0 +1,35 @@
+{
+  "id": "lina",
+  "name": "Lina Vogel",
+  "role": "product designer",
+  "location": "munich, germany",
+  "about": "product designer focused on onboarding flows and research. i like turning messy ideas into simple screens.",
+  "skills": [
+    {
+      "name": "Sketch",
+      "level": 9
+    },
+    {
+      "name": "prototyping",
+      "level": 8
+    },
+    {
+      "name": "user research",
+      "level": 7
+    }
+  ],
+  "experience": [
+    {
+      "role": "product designer",
+      "company": "northwind",
+      "start": "2022-01",
+      "end": null
+    },
+    {
+      "role": "ui designer",
+      "company": "bluepeak",
+      "start": "2019-06",
+      "end": "2021-12"
+    }
+  ]
+}

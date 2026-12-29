@@ -1,0 +1,8 @@
+role: Senior Flutter Developer
+company: Acme Mobile
+required_skills: Flutter, Dart, Firebase, CI/CD
+nice_to_have: Kotlin, GraphQL
+min_years: 3
+location: Berlin, Germany
+remote: no
+notes: On-site product team, Android and iOS from one Flutter codebase.

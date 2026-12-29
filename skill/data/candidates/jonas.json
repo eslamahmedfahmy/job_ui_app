@@ -1,0 +1,35 @@
+{
+  "id": "jonas",
+  "name": "Jonas Weber",
+  "role": "data analyst",
+  "location": "vienna, austria",
+  "about": "data analyst who likes dashboards that people actually open. sql first, python when needed.",
+  "skills": [
+    {
+      "name": "SQL",
+      "level": 9
+    },
+    {
+      "name": "Python",
+      "level": 7
+    },
+    {
+      "name": "Power BI",
+      "level": 8
+    }
+  ],
+  "experience": [
+    {
+      "role": "data analyst",
+      "company": "retailix",
+      "start": "2020-10",
+      "end": null
+    },
+    {
+      "role": "junior analyst",
+      "company": "numbers gmbh",
+      "start": "2018-07",
+      "end": "2020-09"
+    }
+  ]
+}

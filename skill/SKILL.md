@@ -74,6 +74,9 @@ as of 2026-12-29 | 5 candidate(s) read, 5 in the report
    - milan, italy is not Berlin, Germany and the job does not allow remote
 ```
 
+The dates and years above move with the day you run it: experience is measured
+to today unless you pass `--as-of YYYY-MM-DD`.
+
 ## Commands
 
 All commands print text by default. Add `--json` to print the same result as
@@ -318,7 +321,7 @@ jobmatch/cli.py              the commands
 data/candidates/*.json       five example candidates
 data/job-example.txt         example job description, on-site
 data/job-example-remote.txt  example job description, remote allowed
-tests/test_skill.py          37 tests, standard library unittest
+tests/test_skill.py          38 tests, standard library unittest
 ```
 
 Run the tests from this folder:

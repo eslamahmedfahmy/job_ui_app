@@ -348,6 +348,7 @@ skill.py                     entry point: python3 skill.py <command>
 jobmatch/core.py             loading, parsing, scoring
 jobmatch/ledger.py           the applications and interviews file
 jobmatch/cli.py              the commands
+LICENSE                      MIT, Copyright (c) 2026 Eslam Ahmed Fahmy
 data/README.md               says the example data is invented
 data/candidates/*.json       five example candidates (invented people)
 data/job-example.txt         example job description, on-site
@@ -360,3 +361,12 @@ Run the tests from this folder:
 ```
 python3 -m unittest discover -s tests -t .
 ```
+
+## Licence
+
+MIT. Copyright (c) 2026 Eslam Ahmed Fahmy. The full text is in `LICENSE` in this
+folder.
+
+If you redistribute this skill or a modified copy of it, keep the copyright
+notice: the MIT terms require the copyright notice and this permission notice
+to stay with all copies or substantial portions of the software.

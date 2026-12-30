@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Copyright (c) 2026 Eslam Ahmed Fahmy. MIT Licence, see LICENSE.
 """Entry point for the candidate-match skill.
 
     python3 skill.py demo

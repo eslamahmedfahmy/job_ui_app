@@ -1,0 +1,36 @@
+{
+  "id": "marco",
+  "name": "Marco Bianchi",
+  "note": "Invented person for the example data. Not a real candidate.",
+  "role": "flutter developer",
+  "location": "milan, italy",
+  "about": "mobile developer shipping flutter apps for four years, with a bias for clean state management and tests.",
+  "skills": [
+    {
+      "name": "Flutter",
+      "level": 9
+    },
+    {
+      "name": "Dart",
+      "level": 9
+    },
+    {
+      "name": "Firebase",
+      "level": 7
+    }
+  ],
+  "experience": [
+    {
+      "role": "flutter developer",
+      "company": "appforge",
+      "start": "2022-03",
+      "end": null
+    },
+    {
+      "role": "android developer",
+      "company": "mobilio",
+      "start": "2018-09",
+      "end": "2022-02"
+    }
+  ]
+}

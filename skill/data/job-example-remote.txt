@@ -1,0 +1,8 @@
+role: Data Analyst
+company: Northwind Retail
+required_skills: SQL, Power BI
+nice_to_have: Python, dbt
+min_years: 2
+location: Berlin, Germany
+remote: yes
+notes: Invented job and company for the example data; not a real employer.

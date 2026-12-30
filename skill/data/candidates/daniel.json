@@ -1,0 +1,36 @@
+{
+  "id": "daniel",
+  "name": "Daniel Okafor",
+  "note": "Invented person for the example data. Not a real candidate.",
+  "role": "backend developer",
+  "location": "london, uk",
+  "about": "backend engineer building reliable apis. comfortable with databases, queues and on-call.",
+  "skills": [
+    {
+      "name": "Node.js",
+      "level": 9
+    },
+    {
+      "name": "PostgreSQL",
+      "level": 8
+    },
+    {
+      "name": "Docker",
+      "level": 7
+    }
+  ],
+  "experience": [
+    {
+      "role": "backend developer",
+      "company": "cloudly",
+      "start": "2021-05",
+      "end": null
+    },
+    {
+      "role": "software engineer",
+      "company": "paylane",
+      "start": "2017-08",
+      "end": "2021-04"
+    }
+  ]
+}
